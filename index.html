@@ -1,1255 +1,577 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spanfull | Exercise Prescription Infrastructure for Clinical Care</title>
-    <link rel="icon" type="image/png" href="assets/logo_icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            /* Brand Colors */
-            --navy: #111827;
-            --navy-light: #1f2937;
-            --slate: #4b5563;
-            
-            /* Accents - Both now point to your Logo Blue */
-            --coral: #136aec;
-            --coral-light: #3b82f6;
-            --sage: #136aec;
-            --sage-light: #60a5fa;
-            --amber: #f59e0b; /* Kept for "Warning" or "Special" highlights */
-
-            /* Backgrounds */
-            --cream: #f9fafb;
-            --cream-dark: #f1f5f9;
-            --white: #ffffff;
-
-            /* Text */
-            --text-primary: #111827;
-            --text-secondary: #4b5563;
-        }
-<!--        :root {-->
-<!--            --navy: #1a2744;-->
-<!--            --navy-light: #2a3a5c;-->
-<!--            --slate: #3d4f6f;-->
-<!--            --coral: #e07c5c;-->
-<!--            --coral-light: #f4a991;-->
-<!--            --amber: #d4a754;-->
-<!--            --cream: #faf8f5;-->
-<!--            --cream-dark: #f0ebe3;-->
-<!--            --sage: #7a9e8e;-->
-<!--            --sage-light: #a8c5b5;-->
-<!--            --text-primary: #1a2744;-->
-<!--            --text-secondary: #5a6a7a;-->
-<!--            --white: #ffffff;-->
-<!--        }-->
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            color: var(--text-primary);
-            background: var(--cream);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Source Serif 4', serif;
-            font-weight: 600;
-            line-height: 1.2;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .section-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--coral);
-            margin-bottom: 12px;
-        }
-
-        /* Navigation */
-        nav {
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    z-index: 1000;
-                    /* Using 95% opacity so it's clearly "above" the content */
-                    background: rgba(255, 255, 255, 0.95);
-                    backdrop-filter: blur(12px);
-                    -webkit-backdrop-filter: blur(12px);
-                    /* Thicker 3px line in a cool slate-grey for maximum definition */
-                    border-bottom: 2px solid #cbd5e1;
-                }
-        nav.scrolled {
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
-        }
-
-        .nav-inner {
-                    max-width: 1200px;
-                    margin: 0 auto;
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    padding: 4px 24px; /* Reduced from 12px to 8px to slim the bar */
-                }
-
-        .logo {
-            font-family: 'Source Serif 4', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--navy);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo img {
-            height: 72px;
-            width: auto;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            align-items: center;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--navy);
-        }
-
-        .nav-cta {
-            background: var(--navy);
-            color: var(--white) !important;
-            padding: 10px 20px;
-            border-radius: 8px;
-            transition: all 0.2s ease !important;
-        }
-
-        .nav-cta:hover {
-            background: var(--navy-light);
-            transform: translateY(-1px);
-        }
-
-        .mobile-toggle {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--navy);
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            padding: 120px 0 80px;
-            background: var(--cream);
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 80%;
-            height: 150%;
-            background: radial-gradient(ellipse at center, rgba(224, 124, 92, 0.08) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-text h1 {
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            color: var(--navy);
-            margin-bottom: 24px;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeUp 0.8s ease forwards;
-        }
-
-        .hero-text h1 span {
-            color: var(--coral);
-        }
-
-        .hero-text p {
-            font-size: 1.15rem;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-            max-width: 520px;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeUp 0.8s ease 0.15s forwards;
-        }
-
-        .hero-badges {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 32px;
-            opacity: 0;
-            animation: fadeUp 0.8s ease 0.25s forwards;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--white);
-            border: 1px solid rgba(26, 39, 68, 0.1);
-            padding: 8px 14px;
-            border-radius: 100px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--slate);
-        }
-
-        .badge i {
-            color: var(--sage);
-            font-size: 0.75rem;
-        }
-
-        .hero-ctas {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            opacity: 0;
-            animation: fadeUp 0.8s ease 0.35s forwards;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--navy);
-            color: var(--white);
-            padding: 16px 28px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.25s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-primary:hover {
-            background: var(--navy-light);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(26, 39, 68, 0.2);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: transparent;
-            color: var(--navy);
-            padding: 16px 28px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.25s ease;
-            border: 2px solid rgba(26, 39, 68, 0.15);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--navy);
-            background: var(--white);
-        }
-
-        /* Hero Visual - Portal Dashboard */
-        .hero-visual {
-            position: relative;
-            opacity: 0;
-            animation: fadeUp 0.8s ease 0.4s forwards;
-        }
-
-        .portal-card {
-            background: var(--white);
-            border-radius: 16px;
-            box-shadow: 0 25px 80px rgba(26, 39, 68, 0.12);
-            overflow: hidden;
-            border: 1px solid rgba(26, 39, 68, 0.08);
-        }
-
-        .portal-header {
-            background: var(--navy);
-            padding: 16px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .portal-header-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .portal-logo {
-            width: 28px;
-            height: 28px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .portal-logo i {
-            color: var(--white);
-            font-size: 0.85rem;
-        }
-
-        .portal-title {
-            color: var(--white);
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .portal-user {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: rgba(255,255,255,0.7);
-            font-size: 0.8rem;
-        }
-
-        .portal-user-avatar {
-            width: 28px;
-            height: 28px;
-            background: var(--coral);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-
-        .portal-nav {
-            background: var(--cream);
-            padding: 12px 24px;
-            display: flex;
-            gap: 24px;
-            border-bottom: 1px solid rgba(26, 39, 68, 0.08);
-        }
-
-        .portal-nav-item {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            padding: 6px 0;
-            border-bottom: 2px solid transparent;
-            cursor: default;
-        }
-
-        .portal-nav-item.active {
-            color: var(--navy);
-            font-weight: 600;
-            border-bottom-color: var(--coral);
-        }
-
-        .portal-content {
-            padding: 24px;
-        }
-
-        .portal-section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .portal-section-title {
-            font-family: 'Source Serif 4', serif;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--navy);
-        }
-
-        .portal-filter {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            background: var(--cream);
-            padding: 6px 12px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .assessment-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .assessment-row {
-            display: grid;
-            grid-template-columns: 1fr auto auto;
-            gap: 16px;
-            align-items: center;
-            padding: 14px 16px;
-            background: var(--cream);
-            border-radius: 10px;
-            transition: all 0.2s ease;
-        }
-
-        .assessment-row:hover {
-            background: var(--cream-dark);
-        }
-
-        .assessment-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .assessment-avatar {
-            width: 36px;
-            height: 36px;
-            background: var(--sage-light);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .assessment-avatar.alt {
-            background: var(--coral-light);
-        }
-
-        .assessment-avatar.alt2 {
-            background: var(--amber);
-        }
-
-        .assessment-name {
-            font-weight: 600;
-            font-size: 0.85rem;
-            color: var(--navy);
-        }
-
-        .assessment-date {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-        }
-
-        .assessment-status {
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 100px;
-            background: rgba(122, 158, 142, 0.15);
-            color: var(--sage);
-        }
-
-        .assessment-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .action-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .action-btn.download {
-            background: var(--navy);
-            color: var(--white);
-        }
-
-        .action-btn.download:hover {
-            background: var(--navy-light);
-        }
-
-        .action-btn.view {
-            background: var(--white);
-            color: var(--slate);
-            border: 1px solid rgba(26, 39, 68, 0.15);
-        }
-
-        .action-btn.view:hover {
-            border-color: var(--navy);
-        }
-
-        @keyframes fadeUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Problem Section */
-        .problem-section {
-            padding: 100px 0;
-            background: var(--navy);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .problem-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            opacity: 0.5;
-        }
-
-        .problem-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .problem-content .section-label {
-            color: var(--coral-light);
-        }
-
-        .problem-content h2 {
-            font-size: clamp(2rem, 4vw, 2.5rem);
-            color: var(--white);
-            margin-bottom: 24px;
-        }
-
-        .problem-content > p {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Solution Section */
-        .solution-section {
-            padding: 100px 0;
-            background: var(--cream);
-        }
-
-        .solution-header {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto 56px;
-        }
-
-        .solution-header h2 {
-            font-size: clamp(2rem, 4vw, 2.5rem);
-            color: var(--navy);
-            margin-bottom: 16px;
-        }
-
-        .solution-header p {
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-        }
-
-        .solution-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-
-        .solution-card {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 36px;
-            border: 1px solid rgba(26, 39, 68, 0.08);
-            transition: all 0.3s ease;
-        }
-
-        .solution-card:hover {
-            box-shadow: 0 20px 50px rgba(26, 39, 68, 0.08);
-            transform: translateY(-2px);
-        }
-
-        .solution-card-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-        }
-
-        .solution-card-icon.report {
-            background: linear-gradient(135deg, var(--coral) 0%, var(--coral-light) 100%);
-            color: var(--white);
-        }
-
-        .solution-card-icon.rx {
-            background: linear-gradient(135deg, var(--sage) 0%, var(--sage-light) 100%);
-            color: var(--white);
-        }
-
-        .solution-card h3 {
-            font-size: 1.25rem;
-            color: var(--navy);
-            margin-bottom: 10px;
-        }
-
-        .solution-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* For Clinics Section */
-        .clinics-section {
-            padding: 100px 0;
-            background: var(--cream-dark);
-        }
-
-        .clinics-header {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto 56px;
-        }
-
-        .clinics-header h2 {
-            font-size: clamp(2rem, 4vw, 2.5rem);
-            color: var(--navy);
-            margin-bottom: 16px;
-        }
-
-        .clinics-header p {
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-        }
-
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .benefit-card {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 32px;
-            text-align: center;
-            border: 1px solid rgba(26, 39, 68, 0.06);
-            transition: all 0.3s ease;
-        }
-
-        .benefit-card:hover {
-            box-shadow: 0 15px 40px rgba(26, 39, 68, 0.08);
-            transform: translateY(-2px);
-        }
-
-        .benefit-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            margin: 0 auto 18px;
-            background: var(--cream);
-            color: var(--navy);
-        }
-
-        .benefit-card h4 {
-            font-size: 1.05rem;
-            color: var(--navy);
-            margin-bottom: 8px;
-        }
-
-        .benefit-card p {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: 80px 0;
-            background: var(--navy);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-section::before {
-            content: '';
-            position: absolute;
-            top: -100%;
-            left: -50%;
-            width: 200%;
-            height: 300%;
-            background: radial-gradient(ellipse at center, rgba(224, 124, 92, 0.1) 0%, transparent 50%);
-        }
-
-        .cta-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .cta-content h2 {
-            font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-            color: var(--white);
-            margin-bottom: 16px;
-        }
-
-        .cta-content p {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 1rem;
-            margin-bottom: 32px;
-        }
-
-        .btn-light {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--white);
-            color: var(--navy);
-            padding: 16px 28px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.25s ease;
-        }
-
-        .btn-light:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Footer */
-        footer {
-            background: #141d2e;
-            padding: 48px 0 32px;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 32px;
-        }
-
-        .footer-brand .logo {
-            color: var(--white);
-            margin-bottom: 12px;
-        }
-
-        .footer-brand p {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.85rem;
-            max-width: 280px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 48px;
-        }
-
-        .footer-links-col h5 {
-            color: var(--white);
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-
-        .footer-links-col ul {
-            list-style: none;
-        }
-
-        .footer-links-col li {
-            margin-bottom: 10px;
-        }
-
-        .footer-links-col a {
-            color: rgba(255, 255, 255, 0.5);
-            text-decoration: none;
-            font-size: 0.8rem;
-            transition: color 0.2s ease;
-        }
-
-        .footer-links-col a:hover {
-            color: var(--white);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .footer-bottom p {
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 0.75rem;
-        }
-
-        .footer-certifications {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .footer-certifications span {
-            font-size: 0.7rem;
-            color: rgba(255, 255, 255, 0.4);
-            padding: 5px 10px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 4px;
-        }
-
-        /* Mobile Styles */
-        @media (max-width: 1024px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 48px;
-            }
-
-            .hero-visual {
-                max-width: 500px;
-                margin: 0 auto;
-            }
-
-            .solution-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .benefits-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: var(--cream);
-                flex-direction: column;
-                padding: 24px;
-                gap: 16px;
-                border-bottom: 1px solid rgba(26, 39, 68, 0.1);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-toggle {
-                display: block;
-            }
-
-            .hero {
-                padding: 100px 0 60px;
-            }
-
-            .benefits-grid {
-                grid-template-columns: 1fr;
-                max-width: 360px;
-                margin: 0 auto;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                gap: 32px;
-            }
-
-            .footer-links {
-                flex-direction: column;
-                gap: 24px;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                gap: 16px;
-                text-align: center;
-            }
-
-            .footer-certifications {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-        }
-
-        /* Animations on scroll */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: all 0.5s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanfull — Physician-referred exercise prescription</title>
+<meta name="description" content="A clinically-informed home exercise prescription service for sedentary and at-risk patients. Delivered through your referral. Built on established guidelines.">
+<link rel="icon" type="image/png" href="assets/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #136AED;
+    --brand-deep: #0F58C7;
+    --brand-tint: #F0F6FF;
+    --bg: #FFFFFF;
+    --bg-alt: #FAFAF7;
+    --ink: #0A0E1A;
+    --ink-muted: #4A5160;
+    --ink-subtle: #8B909C;
+    --line: #E8E9EC;
+    --line-strong: #D1D4DA;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    --container: 1140px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    max-width: var(--container);
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand img { width: 30px; height: 30px; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .nav-links a { transition: color 150ms; }
+  .nav-links a:hover { color: var(--brand); }
+
+  /* Hero */
+  .hero {
+    padding: 96px 0 80px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 64px;
+    align-items: end;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--brand);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--brand);
+  }
+  h1.display {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    max-width: 14ch;
+  }
+  h1.display em {
+    font-style: italic;
+    color: var(--brand);
+    font-weight: 400;
+  }
+  .hero-lede {
+    margin-top: 28px;
+    font-size: 18px;
+    color: var(--ink-muted);
+    max-width: 52ch;
+    line-height: 1.6;
+  }
+  .hero-cta {
+    margin-top: 36px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 14.5px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 180ms;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--brand-deep); }
+  .btn-secondary {
+    background: white;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .btn-secondary:hover { border-color: var(--ink-muted); }
+  .btn-arrow {
+    transition: transform 200ms;
+  }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  .hero-aside {
+    border-left: 1px solid var(--line);
+    padding-left: 32px;
+    max-width: 240px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+  .hero-aside strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 6px;
+    font-family: var(--serif);
+    font-size: 16px;
+  }
+
+  /* Section header */
+  .section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  .section-alt { background: var(--bg-alt); }
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 64px;
+    margin-bottom: 64px;
+  }
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 22ch;
+  }
+
+  /* Steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .step {
+    background: white;
+    padding: 36px 32px;
+  }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--brand);
+    margin-bottom: 24px;
+    letter-spacing: 0.04em;
+  }
+  .step-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .step-body {
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  /* Approach */
+  .approach {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 64px;
+  }
+  .approach-item {
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+    position: relative;
+  }
+  .approach-item::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 48px;
+    height: 2px;
+    background: var(--brand);
+  }
+  .approach-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .approach-body {
+    font-size: 15px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  /* Evidence */
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .evidence-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 28px 26px;
+  }
+  .evidence-mark {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--brand);
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .evidence-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .evidence-desc {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* CTA */
+  .cta {
+    padding: 120px 0;
+    text-align: center;
+    background: var(--bg-alt);
+  }
+  .cta h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(34px, 4.4vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+    max-width: 18ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta p {
+    font-size: 17px;
+    color: var(--ink-muted);
+    max-width: 50ch;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+  .cta-secondary {
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--ink-subtle);
+  }
+  .cta-secondary a {
+    color: var(--brand);
+    border-bottom: 1px solid var(--brand);
+    padding-bottom: 1px;
+    transition: opacity 150ms;
+  }
+  .cta-secondary a:hover { opacity: 0.7; }
+
+  /* Footer */
+  footer {
+    padding: 56px 0 40px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: start;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .footer-brand img { width: 22px; height: 22px; }
+  .footer-disclaimer {
+    font-size: 12.5px;
+    color: var(--ink-subtle);
+    line-height: 1.65;
+    max-width: 50ch;
+  }
+  .footer-meta {
+    text-align: right;
+    font-size: 12.5px;
+    color: var(--ink-subtle);
+    line-height: 1.65;
+  }
+  .footer-meta a { color: var(--ink-muted); border-bottom: 1px solid transparent; transition: border-color 150ms; }
+  .footer-meta a:hover { border-color: var(--ink-muted); }
+
+  /* Subtle entry animation */
+  .hero, .hero * { animation: fadeUp 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero .eyebrow { animation-delay: 100ms; }
+  .hero h1 { animation-delay: 150ms; }
+  .hero .hero-lede { animation-delay: 280ms; }
+  .hero .hero-cta { animation-delay: 380ms; }
+  .hero .hero-aside { animation-delay: 450ms; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .container { padding: 0 22px; }
+    .nav-inner { padding: 16px 22px; }
+    .nav-links { gap: 22px; font-size: 13px; }
+    .nav-links a:nth-child(3) { display: none; }
+    .hero { padding: 64px 0 56px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-aside { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 24px; max-width: none; }
+    .section { padding: 64px 0; }
+    .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; }
+    .steps { grid-template-columns: 1fr; }
+    .approach { grid-template-columns: 1fr; gap: 32px; }
+    .evidence-grid { grid-template-columns: 1fr; }
+    .cta { padding: 80px 0; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-meta { text-align: left; }
+  }
+  @media (max-width: 520px) {
+    .nav-links a:nth-child(2) { display: none; }
+    .hero-cta { flex-direction: column; align-items: stretch; }
+    .btn { justify-content: center; }
+  }
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-inner">
-            <a href="#" class="logo">
-                <img src="assets/logo.png" alt="Spanfull">
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#solution">Solution</a></li>
-                <li><a href="#for-clinics">For Clinics</a></li>
-                <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
-            </ul>
-            <button class="mobile-toggle" id="mobileToggle">
-                <i class="fas fa-bars"></i>
-            </button>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="brand">
+      <img src="assets/logo_icon.png" alt="">
+      <span>Spanfull</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#approach">Our approach</a>
+      <a href="patient.html">For patients</a>
+      <a href="#contact" class="btn-link">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Physician-referred · Evidence-based</div>
+        <h1 class="display">Exercise prescription, designed around <em>your patient</em>.</h1>
+        <p class="hero-lede">A clinically-informed home exercise program for sedentary and at-risk patients. Built on established physical activity guidelines and delivered through your referral.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Get in touch<span class="btn-arrow">→</span></a>
+          <a href="#how" class="btn btn-secondary">How it works</a>
         </div>
-    </nav>
+      </div>
+      <aside class="hero-aside">
+        <strong>For partnered clinics</strong>
+        Spanfull integrates with your referral workflow. Onboarding requires no additional infrastructure on the clinic side.
+      </aside>
+    </div>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-<!--                    <p class="section-label">For Physiotherapy Clinics</p>-->
-                    <h1>Exercise Prescription <span>Infrastructure</span> for Clinical Care</h1>
-                    <p>We provide the protocols, automation, and reporting. You administer the assessments, review the outputs with patients, and retain full ownership of the clinical relationship.</p>
-                    <div class="hero-badges">
-                        <span class="badge"><i class="fas fa-check-circle"></i> Evidence-Based Protocols</span>
-                        <span class="badge"><i class="fas fa-check-circle"></i> Canadian Data Residency</span>
-                    </div>
-                    <div class="hero-ctas">
-                        <a href="#contact" class="btn-primary">
-                            Get in Touch
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                        <a href="#solution" class="btn-secondary">
-                            Learn More
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-visual">
-                    <div class="portal-card">
-                        <div class="portal-header">
-                            <div class="portal-header-left">
-                                <div class="portal-logo"><i class="fas fa-chart-line"></i></div>
-                                <span class="portal-title">Spanfull Portal</span>
-                            </div>
-                            <div class="portal-user">
-                                <div class="portal-user-avatar">AC</div>
-                                Acme Physio
-                            </div>
-                        </div>
-                        <div class="portal-nav">
-                            <span class="portal-nav-item active">Assessments</span>
-                            <span class="portal-nav-item">Patients</span>
-                            <span class="portal-nav-item">Settings</span>
-                        </div>
-                        <div class="portal-content">
-                            <div class="portal-section-header">
-                                <span class="portal-section-title">Recent Assessments</span>
-                                <span class="portal-filter"><i class="fas fa-filter"></i> All</span>
-                            </div>
-                            <div class="assessment-list">
-                                <div class="assessment-row">
-                                    <div class="assessment-info">
-                                        <div class="assessment-avatar">JM</div>
-                                        <div>
-                                            <div class="assessment-name">James M.</div>
-                                            <div class="assessment-date">Jan 15, 2025</div>
-                                        </div>
-                                    </div>
-                                    <span class="assessment-status">Ready</span>
-                                    <div class="assessment-actions">
-                                        <div class="action-btn view"><i class="fas fa-eye"></i></div>
-                                        <div class="action-btn download"><i class="fas fa-download"></i></div>
-                                    </div>
-                                </div>
-                                <div class="assessment-row">
-                                    <div class="assessment-info">
-                                        <div class="assessment-avatar alt">SK</div>
-                                        <div>
-                                            <div class="assessment-name">Sarah K.</div>
-                                            <div class="assessment-date">Jan 14, 2025</div>
-                                        </div>
-                                    </div>
-                                    <span class="assessment-status">Ready</span>
-                                    <div class="assessment-actions">
-                                        <div class="action-btn view"><i class="fas fa-eye"></i></div>
-                                        <div class="action-btn download"><i class="fas fa-download"></i></div>
-                                    </div>
-                                </div>
-                                <div class="assessment-row">
-                                    <div class="assessment-info">
-                                        <div class="assessment-avatar alt2">RP</div>
-                                        <div>
-                                            <div class="assessment-name">Robert P.</div>
-                                            <div class="assessment-date">Jan 12, 2025</div>
-                                        </div>
-                                    </div>
-                                    <span class="assessment-status">Ready</span>
-                                    <div class="assessment-actions">
-                                        <div class="action-btn view"><i class="fas fa-eye"></i></div>
-                                        <div class="action-btn download"><i class="fas fa-download"></i></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">How it works</div>
+      </div>
+      <h2 class="section-title">A direct path from referral to a delivered program.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01 / Referral</div>
+        <div class="step-title">You refer the patient</div>
+        <div class="step-body">A brief referral from your practice, including reason for referral and relevant clinical context.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02 / Assessment</div>
+        <div class="step-title">We complete the assessment</div>
+        <div class="step-body">Your patient submits a structured intake covering activity history, functional capacity, and limitations.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03 / Delivery</div>
+        <div class="step-title">The patient begins</div>
+        <div class="step-body">Your patient receives a personalized exercise program. You receive a clinical summary for your records.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="approach">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Our approach</div>
+      </div>
+      <h2 class="section-title">Every Spanfull program is built on four principles.</h2>
+    </div>
+    <div class="approach">
+      <div class="approach-item">
+        <div class="approach-title">Personalized</div>
+        <div class="approach-body">Each program is shaped by the patient's referral reason, functional capacity, and individual limitations. No generic templates.</div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-title">Evidence-based</div>
+        <div class="approach-body">Built on current physical activity and exercise prescription guidelines from established clinical and public health bodies.</div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-title">Accessible</div>
+        <div class="approach-body">Designed for the home environment. No equipment, no gym membership, and no application required.</div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-title">Conservatively progressed</div>
+        <div class="approach-body">Conservative starting points and gradual progression. Each program includes explicit guidance on when to modify or discontinue exercise.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="evidence">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Clinical grounding</div>
+      </div>
+      <h2 class="section-title">Designed around recognized guidelines.</h2>
+    </div>
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <div class="evidence-mark">Guideline</div>
+        <div class="evidence-name">ACSM</div>
+        <div class="evidence-desc">American College of Sports Medicine guidelines for exercise prescription in clinical and at-risk populations.</div>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-mark">Guideline</div>
+        <div class="evidence-name">WHO Physical Activity Guidelines</div>
+        <div class="evidence-desc">World Health Organization recommendations on physical activity for adults and older adults.</div>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-mark">Review</div>
+        <div class="evidence-name">CSEP-CEP reviewed</div>
+        <div class="evidence-desc">Program logic reviewed by a Canadian Society for Exercise Physiology Clinical Exercise Physiologist.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container">
+    <h2>Partner with your patients' care.</h2>
+    <p>Spanfull works with primary care and specialty practices to offer a structured exercise option for referred patients. We onboard pilot clinics through direct conversation.</p>
+    <a href="mailto:info@spanfull.com?subject=Partnering with Spanfull" class="btn btn-primary">Get in touch<span class="btn-arrow">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo_icon.png" alt="">
+          <span>Spanfull</span>
         </div>
-    </section>
+        <p class="footer-disclaimer">Spanfull is exercise guidance, not medical treatment. All referred patients remain under the care of their referring physician. Patients are advised to discontinue exercise and consult their physician in the event of concerning symptoms.</p>
+      </div>
+      <div class="footer-meta">
+        <div>Ontario, Canada</div>
+        <div><a href="mailto:info@spanfull.com">info@spanfull.com</a></div>
+        <div style="margin-top: 12px;">© Spanfull 2026</div>
+      </div>
+    </div>
+  </div>
+</footer>
 
-    <!-- Problem Section -->
-    <section class="problem-section">
-        <div class="container">
-            <div class="problem-content fade-in">
-                <p class="section-label">The Challenge</p>
-                <h2>Exercise is Medicine. But It's Not Yet Part of the System.</h2>
-                <p>Modern healthcare excels at preventing acute death. It continues to struggle with prevention, chronic disease, frailty, and functional decline. Exercise is one of the most powerful interventions for long-term health, yet it remains poorly operationalized in clinical care.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Solution Section -->
-    <section class="solution-section" id="solution">
-        <div class="container">
-            <div class="solution-header fade-in">
-                <p class="section-label">What We Provide</p>
-                <h2>Assessment Reports. Exercise Programs. Clinical Infrastructure.</h2>
-                <p>Spanfull handles the backend so you can focus on patient care.</p>
-            </div>
-            <div class="solution-grid">
-                <div class="solution-card fade-in">
-                    <div class="solution-card-icon report"><i class="fas fa-file-medical-alt"></i></div>
-                    <h3>Longevity Assessment Reports</h3>
-                    <p>Patient-friendly reports covering key functional health metrics. Includes context, percentile-based interpretation, and educational content to support clinical conversations.</p>
-                </div>
-                <div class="solution-card fade-in">
-                    <div class="solution-card-icon rx"><i class="fas fa-dumbbell"></i></div>
-                    <h3>Structured Exercise Programs</h3>
-                    <p>Personalized exercise prescriptions aligned with established guidelines. Conservative, safe, and designed for patients with little or no prior training experience.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- For Clinics Section -->
-    <section class="clinics-section" id="for-clinics">
-        <div class="container">
-            <div class="clinics-header fade-in">
-<!--                <p class="section-label">For Physiotherapy Clinics</p>-->
-                <h2>Your Patients. Your Relationship. Our Infrastructure.</h2>
-                <p>Spanfull is a B2B service. You remain the provider of record.</p>
-            </div>
-            <div class="benefits-grid">
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon"><i class="fas fa-clock"></i></div>
-                    <h4>Save Clinical Time</h4>
-                    <p>Automated report generation and exercise programming.</p>
-                </div>
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon"><i class="fas fa-chart-bar"></i></div>
-                    <h4>Objective Outcomes</h4>
-                    <p>Track patient progress with standardized, repeatable assessments.</p>
-                </div>
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon"><i class="fas fa-user-shield"></i></div>
-                    <h4>Full Ownership</h4>
-                    <p>Reports support your clinical conversations. Patients stay yours.</p>
-                </div>
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h4>Evidence-Based</h4>
-                    <p>Protocols developed with certified exercise physiology oversight.</p>
-                </div>
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon"><i class="fas fa-lock"></i></div>
-                    <h4>Canadian Compliance</h4>
-                    <p>Data stored on Canadian servers. PHIPA and PIPEDA compliant.</p>
-                </div>
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon"><i class="fas fa-plus-circle"></i></div>
-                    <h4>Expand Your Offering</h4>
-                    <p>Add longevity assessments as a service line for your practice.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section" id="contact">
-        <div class="container">
-            <div class="cta-content fade-in">
-                <h2>Interested in Learning More?</h2>
-                <p>We're working with clinical practices of all kinds across Canada. Reach out to see if Spanfull is a fit for your practice.</p>
-                <a href="mailto:info@spanfull.com" class="btn-light">
-                    <i class="fas fa-envelope"></i>
-                    info@spanfull.com
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <img src="assets/logo_icon.png" alt="Spanfull">
-                    </a>
-                    <p>Clinical technology for structured exercise prescription.</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-links-col">
-                        <h5>Platform</h5>
-                        <ul>
-                            <li><a href="#solution">Solution</a></li>
-                            <li><a href="#for-clinics">For Clinics</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-links-col">
-                        <h5>Company</h5>
-                        <ul>
-                            <li><a href="mailto:info@spanfull.com">Contact</a></li>
-                        </ul>
-                    </div>
-<!--                    <div class="footer-links-col">-->
-<!--                        <h5>Legal</h5>-->
-<!--                        <ul>-->
-<!--                            <li><a href="#">Privacy Policy</a></li>-->
-<!--                            <li><a href="#">Terms of Service</a></li>-->
-<!--                        </ul>-->
-<!--                    </div>-->
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Spanfull. All rights reserved.</p>
-                <div class="footer-certifications">
-                    <span>PHIPA Compliant</span>
-                    <span>PIPEDA Compliant</span>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile menu toggle
-        const mobileToggle = document.getElementById('mobileToggle');
-        const navLinks = document.getElementById('navLinks');
-        
-        mobileToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            const icon = mobileToggle.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-times');
-        });
-
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-        });
-
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    navLinks.classList.remove('active');
-                    const icon = mobileToggle.querySelector('i');
-                    icon.classList.add('fa-bars');
-                    icon.classList.remove('fa-times');
-                }
-            });
-        });
-
-        // Fade in elements on scroll
-        const fadeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    fadeObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -40px 0px'
-        });
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            fadeObserver.observe(el);
-        });
-    </script>
 </body>
 </html>
