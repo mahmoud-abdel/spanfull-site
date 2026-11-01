@@ -1,377 +1,439 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spanfull — For patients</title>
-<meta name="description" content="Spanfull is a physician-referred home exercise prescription service. If you would like to be referred, you can request that we follow up with your physician's clinic.">
-<link rel="icon" type="image/png" href="assets/logo_icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanfull for patients · A 12-week home exercise plan from your doctor’s referral</title>
+<meta name="description" content="Spanfull turns your family doctor’s referral into a 12-week exercise plan you do at home. No equipment, no gym, no app. $80 for all twelve weeks.">
+<link rel="canonical" href="https://spanfull.com/patient.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spanfull.com/patient.html">
+<meta property="og:title" content="Spanfull · A 12-week exercise plan, made for you">
+<meta property="og:description" content="From your family doctor’s referral to a home exercise plan. No equipment, no gym, no app. $80 for twelve weeks.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo_icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --brand: #136AED;
-    --brand-deep: #0F58C7;
-    --brand-tint: #F0F6FF;
-    --bg: #FFFFFF;
-    --bg-alt: #FAFAF7;
-    --ink: #0A0E1A;
-    --ink-muted: #4A5160;
-    --ink-subtle: #8B909C;
-    --line: #E8E9EC;
-    --line-strong: #D1D4DA;
-    --serif: 'Fraunces', Georgia, serif;
-    --sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-    --container: 1140px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--sans);
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.55;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-
-  .container {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 32px;
-  }
-
-  /* Nav */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: saturate(140%) blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 32px; max-width: var(--container); margin: 0 auto;
-  }
-  .brand {
-    display: flex; align-items: center; gap: 10px;
-    font-family: var(--serif); font-weight: 500; font-size: 22px;
-    letter-spacing: -0.02em; color: var(--ink);
-  }
-  .brand img { width: 30px; height: 30px; }
-  .nav-links {
-    display: flex; align-items: center; gap: 32px;
-    font-size: 14px; color: var(--ink-muted);
-  }
-  .nav-links a { transition: color 150ms; }
-  .nav-links a:hover { color: var(--brand); }
-
-  /* Hero */
-  .hero {
-    padding: 96px 0 80px;
-    border-bottom: 1px solid var(--line);
-  }
-  .eyebrow {
-    font-size: 12px; font-weight: 500; color: var(--brand);
-    text-transform: uppercase; letter-spacing: 0.14em;
-    margin-bottom: 28px; display: inline-flex; align-items: center; gap: 10px;
-  }
-  .eyebrow::before {
-    content: ""; width: 24px; height: 1px; background: var(--brand);
-  }
-  h1.display {
-    font-family: var(--serif); font-weight: 400;
-    font-size: clamp(40px, 5.4vw, 64px);
-    line-height: 1.06; letter-spacing: -0.025em;
-    color: var(--ink); max-width: 18ch;
-  }
-  h1.display em {
-    font-style: italic; color: var(--brand); font-weight: 400;
-  }
-  .hero-lede {
-    margin-top: 28px; font-size: 18px; color: var(--ink-muted);
-    max-width: 56ch; line-height: 1.65;
-  }
-  .hero-cta {
-    margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 13px 22px; border-radius: 8px;
-    font-family: var(--sans); font-weight: 500; font-size: 14.5px;
-    border: 1px solid transparent; cursor: pointer;
-    transition: all 180ms; text-decoration: none;
-  }
-  .btn-primary { background: var(--brand); color: white; }
-  .btn-primary:hover { background: var(--brand-deep); }
-  .btn-secondary {
-    background: white; color: var(--ink); border-color: var(--line-strong);
-  }
-  .btn-secondary:hover { border-color: var(--ink-muted); }
-  .btn-arrow { transition: transform 200ms; }
-  .btn:hover .btn-arrow { transform: translateX(3px); }
-
-  /* Section */
-  .section { padding: 96px 0; border-bottom: 1px solid var(--line); }
-  .section-alt { background: var(--bg-alt); }
-
-  .section-head {
-    display: grid; grid-template-columns: 1fr 2fr;
-    gap: 64px; margin-bottom: 56px;
-  }
-  .section-eyebrow {
-    font-size: 12px; font-weight: 500; color: var(--ink-muted);
-    text-transform: uppercase; letter-spacing: 0.14em;
-  }
-  h2.section-title {
-    font-family: var(--serif); font-weight: 400;
-    font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12;
-    letter-spacing: -0.02em; color: var(--ink); max-width: 22ch;
-  }
-  .section-sub {
-    margin-top: 16px; font-size: 16px; color: var(--ink-muted);
-    line-height: 1.65; max-width: 56ch;
-  }
-
-  /* Standards */
-  .standards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .standard {
-    background: white;
-    padding: 36px 32px;
-  }
-  .standard-mark {
-    font-family: var(--serif);
-    font-size: 13px;
-    color: var(--brand);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  .standard-title {
-    font-family: var(--serif);
-    font-size: 20px;
-    font-weight: 500;
-    margin-bottom: 10px;
-    letter-spacing: -0.01em;
-  }
-  .standard-body {
-    font-size: 14.5px;
-    color: var(--ink-muted);
-    line-height: 1.65;
-  }
-
-  /* Inquiry */
-  .inquiry {
-    background: white;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 48px;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 48px;
-    align-items: center;
-  }
-  .inquiry-text h3 {
-    font-family: var(--serif);
-    font-size: 26px;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    margin-bottom: 14px;
-    line-height: 1.2;
-  }
-  .inquiry-text p {
-    font-size: 15px;
-    color: var(--ink-muted);
-    line-height: 1.65;
-  }
-  .inquiry-action {
-    text-align: right;
-  }
-  .inquiry-note {
-    margin-top: 14px;
-    font-size: 12.5px;
-    color: var(--ink-subtle);
-    line-height: 1.6;
-  }
-
-  /* Footer */
-  footer {
-    padding: 56px 0 40px;
-    border-top: 1px solid var(--line);
-  }
-  .footer-inner {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 32px;
-    align-items: start;
-  }
-  .footer-brand {
-    display: flex; align-items: center; gap: 10px;
-    font-family: var(--serif); font-size: 18px; margin-bottom: 12px;
-  }
-  .footer-brand img { width: 22px; height: 22px; }
-  .footer-disclaimer {
-    font-size: 12.5px; color: var(--ink-subtle);
-    line-height: 1.65; max-width: 50ch;
-  }
-  .footer-meta {
-    text-align: right; font-size: 12.5px;
-    color: var(--ink-subtle); line-height: 1.65;
-  }
-  .footer-meta a {
-    color: var(--ink-muted); border-bottom: 1px solid transparent;
-    transition: border-color 150ms;
-  }
-  .footer-meta a:hover { border-color: var(--ink-muted); }
-
-  /* Animation */
-  .hero, .hero * { animation: fadeUp 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero .eyebrow { animation-delay: 100ms; }
-  .hero h1 { animation-delay: 150ms; }
-  .hero .hero-lede { animation-delay: 280ms; }
-  .hero .hero-cta { animation-delay: 380ms; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    .container { padding: 0 22px; }
-    .nav-inner { padding: 16px 22px; }
-    .nav-links { gap: 22px; font-size: 13px; }
-    .hero { padding: 64px 0 56px; }
-    .section { padding: 64px 0; }
-    .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
-    .standards { grid-template-columns: 1fr; }
-    .inquiry { grid-template-columns: 1fr; padding: 32px; gap: 28px; }
-    .inquiry-action { text-align: left; }
-    .footer-inner { grid-template-columns: 1fr; }
-    .footer-meta { text-align: left; }
-  }
-  @media (max-width: 520px) {
-    .nav-links a:nth-child(1) { display: none; }
-    .hero-cta { flex-direction: column; align-items: stretch; }
-    .btn { justify-content: center; }
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="patients">
 
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <img src="assets/logo_icon.png" alt="">
-      <span>Spanfull</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="Spanfull home">
+      <img class="full" src="assets/logo-horizontal.svg" alt="" width="98" height="28">
+      <img class="mark" src="assets/logo-mark.svg" alt="" width="30" height="28">
     </a>
-    <div class="nav-links">
-      <a href="index.html#how">How it works</a>
-      <a href="index.html#approach">Our approach</a>
-      <a href="mailto:info@spanfull.com">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container">
-    <div class="eyebrow">For patients</div>
-    <h1 class="display">Interested in being referred to <em>Spanfull</em>?</h1>
-    <p class="hero-lede">Spanfull is available exclusively through physician referral. If your physician has not yet referred you and you would like to be considered for our program, you can request that we follow up with your clinic on your behalf.</p>
-    <div class="hero-cta">
-      <a href="#request" class="btn btn-primary">Tell us about your clinic<span class="btn-arrow">→</span></a>
-      <a href="#program" class="btn btn-secondary">About the program</a>
-    </div>
+    <nav class="audience" aria-label="Audience">
+      <a href="./">For physicians</a>
+      <a href="patient.html" aria-current="page">For patients</a>
+    </nav>
+    <nav class="page-nav" aria-label="On this page">
+      <a href="#how">How it works</a>
+      <a href="#plan">Your plan</a>
+      <a href="#price">Price</a>
+      <a href="#science">The science</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="#request">Tell my doctor</a>
   </div>
 </header>
 
-<section class="section" id="program">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="section-eyebrow">About the program</div>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">For patients</span>
+      <h1>A 12-week exercise plan, <em>made for you</em>, done at home.</h1>
+      <p class="lede">When your family doctor refers you to Spanfull, we build an exercise plan from their referral and your intake. Short strength sessions and walks, at a pace that suits you. <strong>No equipment, no gym and no app.</strong></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#request">Tell my doctor about Spanfull <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#how">I’ve been referred</a>
       </div>
-      <div>
-        <h2 class="section-title">A clinically-informed exercise prescription, delivered to your home.</h2>
-        <p class="section-sub">Spanfull develops personalized exercise programs for patients referred by their physicians. Every program is built on three standards.</p>
+      <div class="facts">
+        <div class="fact"><b>$80</b><span>For all 12 weeks, tax included</span></div>
+        <div class="fact"><b>No equipment</b><span>A chair, a counter and a bit of floor</span></div>
+        <div class="fact"><b>No app</b><span>Your plan comes by email, ready to print</span></div>
       </div>
     </div>
 
-    <div class="standards">
-      <div class="standard">
-        <div class="standard-mark">Standard I</div>
-        <div class="standard-title">Home-based</div>
-        <div class="standard-body">All exercises are designed to be performed in a typical home environment. No equipment, gym membership, or specialized space is required.</div>
-      </div>
-      <div class="standard">
-        <div class="standard-mark">Standard II</div>
-        <div class="standard-title">Conservatively designed</div>
-        <div class="standard-body">Programs begin at deliberately accessible intensities and progress gradually. Each program includes explicit clinical guidance on when to modify or discontinue exercise.</div>
-      </div>
-      <div class="standard">
-        <div class="standard-mark">Standard III</div>
-        <div class="standard-title">Physician-coordinated</div>
-        <div class="standard-body">Spanfull operates as an extension of your physician's care. Your referring physician receives a clinical summary and remains your primary point of medical oversight.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt" id="request">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="section-eyebrow">Requesting a referral</div>
-      </div>
-      <div>
-        <h2 class="section-title">Tell us about your clinic, and we will follow up.</h2>
-        <p class="section-sub">Submit your physician's clinic details below. We will reach out to your clinic with information about Spanfull and follow up with you directly.</p>
-      </div>
-    </div>
-
-    <div class="inquiry">
-      <div class="inquiry-text">
-        <h3>Submit a clinic request</h3>
-        <p>We will respond within two business days. Submitting a request does not constitute a referral; your physician retains full discretion over whether to refer.</p>
-      </div>
-      <div class="inquiry-action">
-        <a href="mailto:info@spanfull.com?subject=Patient inquiry — clinic outreach&body=Please share the following so we can follow up with your clinic:%0D%0A%0D%0A- Your name:%0D%0A- Your physician's name:%0D%0A- Clinic name and city:%0D%0A- A brief note (optional):" class="btn btn-primary">Submit a request<span class="btn-arrow">→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">
-          <img src="assets/logo_icon.png" alt="">
-          <span>Spanfull</span>
+    <div class="hero-visual">
+      <figure>
+        <div class="doc" role="img" aria-label="Sample first page of a Spanfull plan for a fictional patient">
+          <span class="doc-tag">Sample</span>
+          <div class="doc-head plain">
+            <img src="assets/logo-horizontal.svg" alt="" width="77" height="22">
+            <div class="doc-title"><small>Plan reference SF-7K2QX9</small></div>
+          </div>
+          <div class="plan-title">Your 12-week exercise plan</div>
+          <p class="plan-for">Prepared for <b>Margaret Doyle</b> · Referred by Dr. Sarah Chen</p>
+          <h4 style="margin-top:18px">Your week</h4>
+          <div class="week">
+            <div class="day">Mon<span class="walk">Walk</span></div>
+            <div class="day">Tue<span class="strength">Strength</span></div>
+            <div class="day">Wed<span class="walk">Walk</span></div>
+            <div class="day">Thu<span class="strength">Strength</span></div>
+            <div class="day">Fri<span class="rest">Rest</span></div>
+            <div class="day">Sat<span class="walk">Walk</span></div>
+            <div class="day">Sun<span class="rest">Rest</span></div>
+          </div>
+          <div class="words">
+            <div class="doc-label">Your plan, in your words</div>
+            <dl class="doc-rows">
+              <dt>Strength</dt><dd>Tuesday and Thursday, after my morning coffee</dd>
+              <dt>Walks</dt><dd>Monday, Wednesday and Saturday, after dinner</dd>
+              <dt>If I miss one</dt><dd>Do it the next day instead of skipping the week</dd>
+            </dl>
+          </div>
         </div>
-        <p class="footer-disclaimer">Spanfull is exercise guidance, not medical treatment. All referred patients remain under the care of their referring physician. Patients are advised to discontinue exercise and consult their physician in the event of concerning symptoms.</p>
+        <figcaption class="doc-caption">The first page of your plan, shown for a fictional patient.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From your doctor’s referral to your first session.</h2>
+      <p>Your doctor refers you, you complete your intake online, and your plan arrives by email. You don’t need to go anywhere.</p>
+    </div>
+    <ol class="journey">
+      <li>
+        <h3>Your doctor refers you</h3>
+        <p>Your family doctor sends us a referral and confirms that you can start light to moderate exercise.</p>
+        <span class="when">At your appointment</span>
+      </li>
+      <li>
+        <h3>You complete your intake</h3>
+        <p>We email you a link to your intake. It covers how active you are, what feels hard or painful, how steady you feel on your feet, and which days suit you. You pay at the end.</p>
+        <span class="when">Online, whenever suits you</span>
+      </li>
+      <li>
+        <h3>Your plan arrives</h3>
+        <p>Your 12-week plan comes by email. Print it or keep it on your phone. Your doctor gets a short summary too.</p>
+        <span class="when">Usually within about two days</span>
+      </li>
+      <li>
+        <h3>You start, at home</h3>
+        <p>Strength and walking sessions at home, on the days you chose. Questions about an exercise? Email us.</p>
+        <span class="when">Weeks 1 to 12</span>
+      </li>
+    </ol>
+    <div class="callout">
+      <span class="icon" aria-hidden="true"><svg class="i"><use href="#i-shield"/></svg></span>
+      <p><b>If something has changed since your appointment,</b> like chest pain, dizziness or a new injury, tell us during your intake. We’ll check with your doctor before you start.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="plan">
+  <div class="wrap split">
+    <div class="prose">
+      <span class="eyebrow">What you get</span>
+      <h2>A plan you can follow on your own.</h2>
+      <p>Written in plain language, with every exercise explained step by step. Everything is done at home, and you don’t need to track anything except showing up.</p>
+      <ul class="checks">
+        <li>Your own weekly schedule, in your words</li>
+        <li>Step-by-step instructions for every exercise</li>
+        <li>Easier options for the harder exercises</li>
+        <li>Clear guidance on staying safe</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="ex-list" role="img" aria-label="Two sample exercises as they appear in a Spanfull plan">
+        <div class="ex">
+          <span class="no">1</span>
+          <h4>Sit-to-Stand from Chair <small>Legs</small></h4>
+          <span class="sets"><b>3</b> sets × <b>6</b> reps</span>
+          <ul>
+            <li>Use a sturdy chair, feet flat on the floor</li>
+            <li>Use your hands on your thighs or the armrests if needed</li>
+            <li>Stand up fully, then sit back down with control</li>
+          </ul>
+        </div>
+        <div class="ex">
+          <span class="no">2</span>
+          <h4>Heel Raise at the Counter <small>Calves</small></h4>
+          <span class="sets"><b>2</b> sets × <b>10</b> reps</span>
+          <ul>
+            <li>Face a kitchen counter with both hands resting on it</li>
+            <li>Rise onto the balls of your feet, then lower over about three seconds</li>
+          </ul>
+        </div>
+        <div class="ex">
+          <span class="no">3</span>
+          <h4>Semi-Tandem Stand <small>Balance</small></h4>
+          <span class="sets"><b>2</b> sets × <b>20</b> sec</span>
+          <ul>
+            <li>Stand beside a counter with your fingertips resting on it</li>
+            <li>Slide one foot half a step forward, hold steady, then switch</li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-meta">
-        <div>Ontario, Canada</div>
-        <div><a href="mailto:info@spanfull.com">info@spanfull.com</a></div>
-        <div style="margin-top: 12px;">&copy; Spanfull 2026</div>
+      <figcaption class="doc-caption">Example exercises from a sample plan.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" id="price">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Price</span>
+      <h2>$80 for all twelve weeks.</h2>
+      <p>One payment, tax included. There’s no subscription and nothing to renew.</p>
+    </div>
+    <div class="price">
+      <div class="price-card">
+        <div class="big-figure">$80</div>
+        <p class="per">For 12 weeks, about $6.50 a week. Tax included.</p>
+        <ul class="checks">
+          <li>Your own 12-week plan, built from your doctor’s referral and your intake</li>
+          <li>Step-by-step instructions for every exercise</li>
+          <li>Easier versions to fall back on when you need them</li>
+          <li>A short summary sent to your doctor</li>
+          <li>Email help with your exercises for the full twelve weeks</li>
+        </ul>
       </div>
+      <div class="price-side">
+        <div class="card">
+          <h3>How you pay</h3>
+          <p>By card, at the end of your intake. You only pay once your doctor has referred you.</p>
+        </div>
+        <div class="card">
+          <h3>Insurance</h3>
+          <p>Spanfull isn’t covered by OHIP, and isn’t yet claimable through extended health plans. We’re working toward delivering it through registered kinesiology, which would make it claimable under many plans.</p>
+        </div>
+        <div class="card">
+          <h3>If cost is a barrier</h3>
+          <p>Ask your doctor about free programs near you. We’d rather you got moving somewhere.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="science">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The science behind your plan</span>
+      <h2>Simple on purpose, and built on the evidence.</h2>
+      <p>Your plan follows Canada’s physical activity guidelines and the research on what helps people keep exercising. Our approach has been reviewed by a CSEP Clinical Exercise Physiologist.</p>
+    </div>
+    <div class="science">
+      <div class="card">
+        <h3>Strength and walking, together</h3>
+        <p>Canada’s guidelines recommend both: regular moderate activity like walking, and muscle strengthening at least twice a week. Your plan builds both into your week.</p>
+        <span class="src">Canadian 24-Hour Movement Guidelines for Adults</span>
+      </div>
+      <div class="card">
+        <h3>Strength matters at any age</h3>
+        <p>Muscle-strengthening activity is linked to a lower risk of heart disease, diabetes and early death, on top of the benefits of walking.</p>
+        <span class="src">Momma et al., British Journal of Sports Medicine, 2022</span>
+      </div>
+      <div class="card">
+        <h3>Starting where you are</h3>
+        <p>Your intake sets the starting point for each type of movement, so nothing starts too hard. If a joint hurts or you feel unsteady, your plan tells you what to do instead.</p>
+      </div>
+      <div class="card">
+        <h3>The talk test</h3>
+        <p>On your walks, you should be able to talk but not sing. That keeps every session at a moderate effort, whatever your fitness.</p>
+      </div>
+      <div class="card">
+        <h3>Short sessions you’ll actually do</h3>
+        <p>People keep up shorter sessions better than long ones. Your plan keeps sessions short, and a walk can be split into shorter ones. The total is what counts.</p>
+      </div>
+      <div class="card">
+        <h3>Planning ahead works</h3>
+        <p>People who decide in advance when they’ll exercise are more likely to follow through. That’s why you choose your days and times during your intake.</p>
+        <span class="src">Bélanger-Gravel et al., Health Psychology Review, 2013</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="safety">
+  <div class="wrap split top">
+    <div class="prose">
+      <span class="eyebrow">Staying safe</span>
+      <h2>Gentle, gradual and checked with your doctor.</h2>
+      <p>Your doctor confirms you can start light to moderate exercise before referring you. If anything has changed since, we check with them before you begin, and every session stays at a moderate effort.</p>
+      <p>Spanfull is general exercise guidance, not medical treatment. Your doctor stays in charge of your care the whole time.</p>
+    </div>
+    <div>
+      <div class="stop-box">
+        <h3>Stop and contact your doctor if you feel</h3>
+        <ul>
+          <li>Chest pain, pressure or tightness</li>
+          <li>Severe shortness of breath that doesn’t settle when you stop</li>
+          <li>Dizziness, lightheadedness, or like you might faint</li>
+          <li>An irregular or racing heartbeat</li>
+          <li>Sharp or sudden pain in a joint or muscle</li>
+          <li>Calf pain with swelling, warmth or redness in one leg</li>
+        </ul>
+      </div>
+      <p class="note" style="margin-top:16px">Feeling mildly sore the next day, or a bit out of breath on a walk, is normal. In an emergency, call 911.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do I need a referral?</summary>
+        <div class="answer"><p>Yes. Spanfull works through referrals from family doctors in Ontario. If you haven’t been referred yet, you can <a href="#request">ask us to let your doctor know about us</a>.</p></div>
+      </details>
+      <details>
+        <summary>What do I need at home?</summary>
+        <div class="answer"><p>A sturdy chair, a kitchen counter and a bit of clear floor, plus supportive shoes for the standing exercises. No weights, gym or app.</p></div>
+      </details>
+      <details>
+        <summary>What if an exercise is too hard, or hurts?</summary>
+        <div class="answer"><p>Your plan gives an easier option for the harder exercises. Mild soreness the next day is normal. If an exercise causes joint pain, skip it for the day and try again next session, going shallower or slower.</p><p>If the same exercise keeps hurting, drop it and let your doctor know.</p></div>
+      </details>
+      <details>
+        <summary>What if I miss a session?</summary>
+        <div class="answer"><p>Just carry on. During your intake, you’ll decide in advance what you’ll do if you miss one, like doing it the next day, and it’s printed on your plan.</p></div>
+      </details>
+      <details>
+        <summary>Is there an app, or anything to track?</summary>
+        <div class="answer"><p>No. Your plan comes by email as a document you can print or keep on your phone. You don’t need to log anything.</p></div>
+      </details>
+      <details>
+        <summary>Does my doctor see my plan?</summary>
+        <div class="answer"><p>Your doctor gets a one-page summary of your plan and your intake, so they know what you’re doing. You stay under their care the whole time.</p></div>
+      </details>
+      <details>
+        <summary>Can I use my insurance?</summary>
+        <div class="answer"><p>Not yet. Spanfull isn’t covered by OHIP, and isn’t claimable through extended health plans right now. We’re working toward delivery through registered kinesiology, which would make it claimable under many plans.</p></div>
+      </details>
+      <details>
+        <summary>I don’t live in Ontario. Can I still join?</summary>
+        <div class="answer"><p>Not yet. Spanfull currently works with family doctors in Ontario.</p></div>
+      </details>
+      <details>
+        <summary>Who do I contact with questions?</summary>
+        <div class="answer"><p>Email <a href="mailto:support@spanfull.com">support@spanfull.com</a> for help with an exercise or fitting your plan into your week. For anything about your health, talk to your doctor.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="request">
+  <div class="wrap request">
+    <div class="prose">
+      <span class="eyebrow">Not referred yet?</span>
+      <h2>Tell us who your doctor is, and we’ll let them know about Spanfull.</h2>
+      <p>Spanfull works through referrals from family doctors in Ontario. Give us your doctor’s details and we’ll send their clinic information about Spanfull, then let you know once we have. Your doctor decides whether a referral is right for you.</p>
+      <div class="tip">
+        <b>Seeing your doctor soon?</b>
+        Mention Spanfull at your appointment. They can find us by searching “Spanfull” in Ocean, the eReferral system used by many Ontario clinics.
+      </div>
+    </div>
+
+    <form class="form" id="request-form">
+      <div class="form-row">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-doctor">Your family doctor’s name</label>
+        <input id="f-doctor" name="doctor" placeholder="e.g. Dr. Chen" required>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-clinic">Clinic name <small>(if you know it)</small></label>
+          <input id="f-clinic" name="clinic">
+        </div>
+        <div class="field">
+          <label for="f-city">City or town</label>
+          <input id="f-city" name="city" autocomplete="address-level2" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-note">Anything else? <small>(optional, please leave out health details)</small></label>
+        <textarea id="f-note" name="note"></textarea>
+      </div>
+      <label class="consent">
+        <input type="checkbox" name="consent" required>
+        <span>You can tell my doctor’s clinic that I asked about Spanfull.</span>
+      </label>
+      <button class="btn btn-primary" type="submit">Send my request <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="note">This opens an email to <a href="mailto:support@spanfull.com">support@spanfull.com</a> with your details filled in. Sending it isn’t a referral.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logo-horizontal.svg" alt="Spanfull" width="98" height="28">
+        <p>Clinical exercise prescription for family physicians in Ontario.</p>
+      </div>
+      <div>
+        <h4>Spanfull</h4>
+        <ul>
+          <li><a href="./">For physicians</a></li>
+          <li><a href="patient.html">For patients</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:support@spanfull.com">support@spanfull.com</a></li>
+          <li>Ontario, Canada</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>Spanfull provides general exercise guidance, not medical treatment. Your doctor remains the right person to talk to about any health concern. In an emergency, call 911.</p>
+      <p>© 2026 Spanfull</p>
     </div>
   </div>
 </footer>
+
+<script>
+  // No server behind the site, so the request form opens a pre-filled email instead of posting.
+  document.getElementById('request-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(this);
+    var body = [
+      'Name: ' + f.get('name'),
+      'Email: ' + f.get('email'),
+      'Family doctor: ' + f.get('doctor'),
+      'Clinic: ' + (f.get('clinic') || 'not sure'),
+      'City or town: ' + f.get('city'),
+      f.get('note') ? '\n' + f.get('note') : '',
+      '\nYou can tell my doctor’s clinic that I asked about Spanfull.'
+    ].join('\n');
+    location.href = 'mailto:support@spanfull.com?subject=' + encodeURIComponent('Please tell my doctor about Spanfull') +
+      '&body=' + encodeURIComponent(body);
+  });
+</script>
 
 </body>
 </html>

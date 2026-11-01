@@ -1,574 +1,538 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spanfull — Physician-referred exercise prescription</title>
-<meta name="description" content="A clinically-informed home exercise prescription service for sedentary and at-risk patients. Delivered through your referral. Built on established guidelines.">
-<link rel="icon" type="image/png" href="assets/logo_icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanfull · Clinical exercise prescription for family physicians in Ontario</title>
+<meta name="description" content="Refer patients to a 12-week home exercise program through Ocean eReferral, right from your EMR. No cost to you or your clinic, and a one-page summary comes back to you.">
+<link rel="canonical" href="https://spanfull.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spanfull.com/">
+<meta property="og:title" content="Spanfull · Exercise, prescribed from your EMR">
+<meta property="og:description" content="Clinical exercise prescription for family physicians in Ontario. Refer through Ocean, at no cost to you.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo_icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --brand: #136AED;
-    --brand-deep: #0F58C7;
-    --brand-tint: #F0F6FF;
-    --bg: #FFFFFF;
-    --bg-alt: #FAFAF7;
-    --ink: #0A0E1A;
-    --ink-muted: #4A5160;
-    --ink-subtle: #8B909C;
-    --line: #E8E9EC;
-    --line-strong: #D1D4DA;
-    --serif: 'Fraunces', Georgia, serif;
-    --sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-    --container: 1140px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--sans);
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.55;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-
-  .container {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 32px;
-  }
-
-  /* Nav */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: saturate(140%) blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 32px;
-    max-width: var(--container);
-    margin: 0 auto;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 22px;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  .brand img { width: 30px; height: 30px; }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    font-size: 14px;
-    color: var(--ink-muted);
-  }
-  .nav-links a { transition: color 150ms; }
-  .nav-links a:hover { color: var(--brand); }
-
-  /* Hero */
-  .hero {
-    padding: 96px 0 80px;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 64px;
-    align-items: end;
-  }
-  .eyebrow {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--brand);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    margin-bottom: 28px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 24px;
-    height: 1px;
-    background: var(--brand);
-  }
-  h1.display {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(40px, 5.4vw, 68px);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    max-width: 14ch;
-  }
-  h1.display em {
-    font-style: italic;
-    color: var(--brand);
-    font-weight: 400;
-  }
-  .hero-lede {
-    margin-top: 28px;
-    font-size: 18px;
-    color: var(--ink-muted);
-    max-width: 52ch;
-    line-height: 1.6;
-  }
-  .hero-cta {
-    margin-top: 36px;
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 22px;
-    border-radius: 8px;
-    font-family: var(--sans);
-    font-weight: 500;
-    font-size: 14.5px;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: all 180ms;
-    text-decoration: none;
-  }
-  .btn-primary {
-    background: var(--brand);
-    color: white;
-  }
-  .btn-primary:hover { background: var(--brand-deep); }
-  .btn-secondary {
-    background: white;
-    color: var(--ink);
-    border-color: var(--line-strong);
-  }
-  .btn-secondary:hover { border-color: var(--ink-muted); }
-  .btn-arrow {
-    transition: transform 200ms;
-  }
-  .btn:hover .btn-arrow { transform: translateX(3px); }
-
-  .hero-aside {
-    border-left: 1px solid var(--line);
-    padding-left: 32px;
-    max-width: 240px;
-    font-size: 13.5px;
-    color: var(--ink-muted);
-    line-height: 1.7;
-  }
-  .hero-aside strong {
-    display: block;
-    color: var(--ink);
-    font-weight: 500;
-    margin-bottom: 6px;
-    font-family: var(--serif);
-    font-size: 16px;
-  }
-
-  /* Section header */
-  .section { padding: 96px 0; border-bottom: 1px solid var(--line); }
-  .section-alt { background: var(--bg-alt); }
-  .section-head {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 64px;
-    margin-bottom: 64px;
-  }
-  .section-eyebrow {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-  }
-  h2.section-title {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(30px, 3.6vw, 44px);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    max-width: 22ch;
-  }
-
-  /* Steps */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .step {
-    background: white;
-    padding: 36px 32px;
-  }
-  .step-num {
-    font-family: var(--serif);
-    font-size: 14px;
-    color: var(--brand);
-    margin-bottom: 24px;
-    letter-spacing: 0.04em;
-  }
-  .step-title {
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 500;
-    margin-bottom: 12px;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-  .step-body {
-    font-size: 14.5px;
-    color: var(--ink-muted);
-    line-height: 1.65;
-  }
-
-  /* Approach */
-  .approach {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 48px 64px;
-  }
-  .approach-item {
-    border-top: 1px solid var(--line);
-    padding-top: 28px;
-    position: relative;
-  }
-  .approach-item::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 48px;
-    height: 2px;
-    background: var(--brand);
-  }
-  .approach-title {
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 500;
-    margin-bottom: 10px;
-    letter-spacing: -0.01em;
-  }
-  .approach-body {
-    font-size: 15px;
-    color: var(--ink-muted);
-    line-height: 1.65;
-  }
-
-  /* Evidence */
-  .evidence-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .evidence-card {
-    background: white;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 28px 26px;
-  }
-  .evidence-mark {
-    font-family: var(--serif);
-    font-size: 13px;
-    color: var(--brand);
-    letter-spacing: 0.08em;
-    margin-bottom: 14px;
-    text-transform: uppercase;
-  }
-  .evidence-name {
-    font-family: var(--serif);
-    font-size: 18px;
-    font-weight: 500;
-    margin-bottom: 6px;
-    color: var(--ink);
-  }
-  .evidence-desc {
-    font-size: 13.5px;
-    color: var(--ink-muted);
-    line-height: 1.6;
-  }
-
-  /* CTA */
-  .cta {
-    padding: 120px 0;
-    text-align: center;
-    background: var(--bg-alt);
-  }
-  .cta h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(34px, 4.4vw, 54px);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-    margin-bottom: 20px;
-    max-width: 18ch;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .cta p {
-    font-size: 17px;
-    color: var(--ink-muted);
-    max-width: 50ch;
-    margin: 0 auto 36px;
-    line-height: 1.6;
-  }
-  .cta-secondary {
-    margin-top: 28px;
-    font-size: 14px;
-    color: var(--ink-subtle);
-  }
-  .cta-secondary a {
-    color: var(--brand);
-    border-bottom: 1px solid var(--brand);
-    padding-bottom: 1px;
-    transition: opacity 150ms;
-  }
-  .cta-secondary a:hover { opacity: 0.7; }
-
-  /* Footer */
-  footer {
-    padding: 56px 0 40px;
-    border-top: 1px solid var(--line);
-  }
-  .footer-inner {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 32px;
-    align-items: start;
-  }
-  .footer-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--serif);
-    font-size: 18px;
-    margin-bottom: 12px;
-  }
-  .footer-brand img { width: 22px; height: 22px; }
-  .footer-disclaimer {
-    font-size: 12.5px;
-    color: var(--ink-subtle);
-    line-height: 1.65;
-    max-width: 50ch;
-  }
-  .footer-meta {
-    text-align: right;
-    font-size: 12.5px;
-    color: var(--ink-subtle);
-    line-height: 1.65;
-  }
-  .footer-meta a { color: var(--ink-muted); border-bottom: 1px solid transparent; transition: border-color 150ms; }
-  .footer-meta a:hover { border-color: var(--ink-muted); }
-
-  /* Subtle entry animation */
-  .hero, .hero * { animation: fadeUp 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero .eyebrow { animation-delay: 100ms; }
-  .hero h1 { animation-delay: 150ms; }
-  .hero .hero-lede { animation-delay: 280ms; }
-  .hero .hero-cta { animation-delay: 380ms; }
-  .hero .hero-aside { animation-delay: 450ms; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    .container { padding: 0 22px; }
-    .nav-inner { padding: 16px 22px; }
-    .nav-links { gap: 22px; font-size: 13px; }
-    .nav-links a:nth-child(3) { display: none; }
-    .hero { padding: 64px 0 56px; }
-    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-    .hero-aside { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 24px; max-width: none; }
-    .section { padding: 64px 0; }
-    .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; }
-    .steps { grid-template-columns: 1fr; }
-    .approach { grid-template-columns: 1fr; gap: 32px; }
-    .evidence-grid { grid-template-columns: 1fr; }
-    .cta { padding: 80px 0; }
-    .footer-inner { grid-template-columns: 1fr; }
-    .footer-meta { text-align: left; }
-  }
-  @media (max-width: 520px) {
-    .nav-links a:nth-child(2) { display: none; }
-    .hero-cta { flex-direction: column; align-items: stretch; }
-    .btn { justify-content: center; }
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a href="/" class="brand">
-      <img src="assets/logo_icon.png" alt="">
-      <span>Spanfull</span>
-    </a>
-    <div class="nav-links">
-      <a href="#how">How it works</a>
-      <a href="#approach">Our approach</a>
-      <a href="patient.html">For patients</a>
-      <a href="#contact" class="btn-link">Contact</a>
-    </div>
-  </div>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l3.5-5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4L7 21l5-2.6 5 2.6-1.6-7.6"/></symbol>
+</svg>
 
-<header class="hero">
-  <div class="container">
-    <div class="hero-inner">
-      <div>
-        <div class="eyebrow">Physician-referred · Evidence-based</div>
-        <h1 class="display">Exercise prescription, designed around <em>your patient</em>.</h1>
-        <p class="hero-lede">A clinically-informed home exercise program for sedentary and at-risk patients. Built on established physical activity guidelines and delivered through your referral.</p>
-        <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">Get in touch<span class="btn-arrow">→</span></a>
-          <a href="#how" class="btn btn-secondary">How it works</a>
-        </div>
-      </div>
-      <aside class="hero-aside">
-        <strong>For partnered clinics</strong>
-        Spanfull integrates with your referral workflow. Onboarding requires no additional infrastructure on the clinic side.
-      </aside>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="Spanfull home">
+      <img class="full" src="assets/logo-horizontal.svg" alt="" width="98" height="28">
+      <img class="mark" src="assets/logo-mark.svg" alt="" width="30" height="28">
+    </a>
+    <nav class="audience" aria-label="Audience">
+      <a href="./" aria-current="page">For physicians</a>
+      <a href="patient.html">For patients</a>
+    </nav>
+    <nav class="page-nav" aria-label="On this page">
+      <a href="#flow">How it works</a>
+      <a href="#who">Who to refer</a>
+      <a href="#approach">Our approach</a>
+      <a href="#cost">Cost</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="#refer">Refer a patient</a>
   </div>
 </header>
 
-<section class="section" id="how">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="section-eyebrow">How it works</div>
-      </div>
-      <h2 class="section-title">A direct path from referral to a delivered program.</h2>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01 / Referral</div>
-        <div class="step-title">You refer the patient</div>
-        <div class="step-body">A brief referral from your practice, including reason for referral and relevant clinical context.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">02 / Intake</div>
-        <div class="step-title">We take the patient through intake</div>
-        <div class="step-body">A structured intake covering activity history, functional capacity, current limitations, and readiness — alongside the clinical context from your referral.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">03 / Delivery</div>
-        <div class="step-title">The patient begins</div>
-        <div class="step-body">Your patient receives a personalized exercise program. You receive a clinical summary for your records.</div>
-      </div>
-    </div>
-  </div>
-</section>
+<main id="main">
 
-<section class="section section-alt" id="approach">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="section-eyebrow">Our approach</div>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">For family physicians in Ontario</span>
+      <h1>Exercise, <em>prescribed</em> from your EMR.</h1>
+      <p class="lede">Spanfull enables clinical exercise prescription for family physicians in Ontario. Send an eReferral through Ocean, right from the patient’s chart, and we build them a 12-week home exercise program. <strong>A one-page summary comes back to you, and it costs you nothing.</strong></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#refer">How to refer <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#flow">See how it works</a>
       </div>
-      <h2 class="section-title">Every Spanfull program is built on four principles.</h2>
-    </div>
-    <div class="approach">
-      <div class="approach-item">
-        <div class="approach-title">Personalized</div>
-        <div class="approach-body">Each program is shaped by the patient's referral reason, functional capacity, and individual limitations. No generic templates.</div>
-      </div>
-      <div class="approach-item">
-        <div class="approach-title">Evidence-based</div>
-        <div class="approach-body">Built on current physical activity and exercise prescription guidelines from established clinical and public health bodies.</div>
-      </div>
-      <div class="approach-item">
-        <div class="approach-title">Accessible</div>
-        <div class="approach-body">Designed for the home environment. No equipment, no gym membership, and no application required.</div>
-      </div>
-      <div class="approach-item">
-        <div class="approach-title">Conservatively progressed</div>
-        <div class="approach-body">Conservative starting points and gradual progression. Each program includes explicit guidance on when to modify or discontinue exercise.</div>
+      <div class="facts">
+        <div class="fact"><b>Inside your EMR</b><span>Sent through Ocean eReferral, like any other referral</span></div>
+        <div class="fact"><b>$0</b><span>To you and your clinic. No fees, software or contract</span></div>
+        <div class="fact"><b>Under a minute</b><span>Choose a reason, confirm clearance, send</span></div>
       </div>
     </div>
-  </div>
-</section>
 
-<section class="section" id="evidence">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="section-eyebrow">Clinical grounding</div>
-      </div>
-      <h2 class="section-title">Designed around recognized guidelines.</h2>
-    </div>
-    <div class="evidence-grid">
-      <div class="evidence-card">
-        <div class="evidence-mark">Guideline</div>
-        <div class="evidence-name">ACSM</div>
-        <div class="evidence-desc">American College of Sports Medicine guidelines for exercise prescription in clinical and at-risk populations.</div>
-      </div>
-      <div class="evidence-card">
-        <div class="evidence-mark">Guideline</div>
-        <div class="evidence-name">WHO Physical Activity Guidelines</div>
-        <div class="evidence-desc">World Health Organization recommendations on physical activity for adults and older adults.</div>
-      </div>
-      <div class="evidence-card">
-        <div class="evidence-mark">Review</div>
-        <div class="evidence-name">CSEP-CEP reviewed</div>
-        <div class="evidence-desc">Program logic reviewed by a Canadian Society for Exercise Physiology Clinical Exercise Physiologist.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta" id="contact">
-  <div class="container">
-    <h2>Partner with your patients' care.</h2>
-    <p>Spanfull works with primary care and specialty practices to offer a structured exercise option for referred patients. We onboard pilot clinics through direct conversation.</p>
-    <a href="mailto:info@spanfull.com?subject=Partnering with Spanfull" class="btn btn-primary">Get in touch<span class="btn-arrow">→</span></a>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">
-          <img src="assets/logo_icon.png" alt="">
-          <span>Spanfull</span>
+    <div class="hero-visual">
+      <figure>
+        <div class="doc" role="img" aria-label="Sample physician summary for a fictional patient, showing No action needed">
+          <span class="doc-tag">Sample</span>
+          <div class="doc-head">
+            <img src="assets/logo-horizontal.svg" alt="" width="77" height="22">
+            <div class="doc-title">Physician summary<small>For your records · Ref. SF-7K2QX9</small></div>
+          </div>
+          <dl class="doc-meta">
+            <div><dt>Patient</dt><dd>Margaret Doyle</dd></div>
+            <div><dt>Age · Sex</dt><dd>62 · F</dd></div>
+            <div><dt>Referral reason</dt><dd>Hypertension</dd></div>
+          </dl>
+          <div class="doc-status ok">
+            <strong>No action needed</strong>
+            Nothing in this patient’s intake requires your review. Their program has been sent to them.
+          </div>
+          <div class="doc-cols">
+            <div>
+              <h4>Patient intake</h4>
+              <dl class="doc-rows">
+                <dt>Activity</dt><dd>Sedentary</dd>
+                <dt>Difficulty</dt><dd>Chair, stairs</dd>
+                <dt>Pain</dt><dd>Knee</dd>
+                <dt>Balance</dt><dd>Somewhat confident</dd>
+              </dl>
+            </div>
+            <div>
+              <h4>Program</h4>
+              <p>12 weeks at home, no equipment. Strength and talk-test cardio, starting gently.</p>
+            </div>
+          </div>
+          <div class="doc-foot"><b>Clinical rationale.</b> Moderate-intensity aerobic emphasis per ACSM hypertension guidelines. No high-intensity or Valsalva-loaded work.</div>
+          <div class="doc-page"><span>Spanfull · support@spanfull.com</span><span>Page 1 of 1</span></div>
         </div>
-        <p class="footer-disclaimer">Spanfull is exercise guidance, not medical treatment. All referred patients remain under the care of their referring physician. Patients are advised to discontinue exercise and consult their physician in the event of concerning symptoms.</p>
+        <figcaption class="doc-caption">Simplified version of summary</figcaption>
+      </figure>
+      <div class="stamp" aria-hidden="true">
+        <span class="dot"><svg class="i"><use href="#i-check"/></svg></span>
+        <div><b>Summary returned</b><span>through Ocean eReferral</span></div>
       </div>
-      <div class="footer-meta">
-        <div>Ontario, Canada</div>
-        <div><a href="mailto:info@spanfull.com">info@spanfull.com</a></div>
-        <div style="margin-top: 12px;">© Spanfull 2026</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fit">
+  <div class="wrap">
+    <div class="why">
+      <div>
+        <span class="eyebrow">Why Spanfull</span>
+        <h2>You already tell patients to move more. Now there’s somewhere to send them.</h2>
       </div>
+      <div>
+        <p>Exercise is one of the most effective things you can recommend, and almost every patient you see could use more of it. Yet a cardiology referral takes seconds, while “try to be more active” has never had a referral pathway at all.</p>
+        <p>When family physicians who wanted to start prescribing exercise were followed for a year, belief wasn’t what held them back. Time, habit and workflow were. Spanfull is designed around all three.</p>
+        <p><cite>Gagné et al., BMJ Open 2017</cite></p>
+      </div>
+    </div>
+
+    <div class="features">
+      <article class="card feature-emr">
+        <span class="eyebrow">Integrated with your EMR</span>
+        <h3>It lives where you already refer.</h3>
+        <p>Spanfull is listed on the Ocean Healthmap and accepts eReferrals. Ocean is the provincially funded eReferral network built into the EMRs most Ontario clinics use, including TELUS PS Suite, Accuro and OSCAR Pro.</p>
+        <ul class="checks">
+          <li>Send it from the patient’s chart, like any other eReferral</li>
+          <li>Patient details come across from your EMR, so there’s little to type</li>
+          <li>The summary comes back through Ocean, like a consult note</li>
+          <li>No new login, software or training</li>
+        </ul>
+        <div class="emr" aria-hidden="true">
+          <div class="emr-bar"><i></i><i></i><i></i><span>Patient chart · New eReferral</span></div>
+          <div class="emr-body">
+            <div class="emr-side">
+              <b>Doyle, Margaret</b>62 · F
+              <div class="line" style="width:82%"></div>
+              <div class="line" style="width:58%"></div>
+              <div class="line" style="width:74%"></div>
+              <div class="line" style="width:46%"></div>
+            </div>
+            <div class="emr-main">
+              <div class="emr-search"><svg class="i"><use href="#i-search"/></svg>spanfull</div>
+              <div class="emr-result">
+                <img src="assets/logo-mark.svg" alt="" width="30" height="28">
+                <div><b>Spanfull</b><span>Clinical exercise prescription · Ontario</span></div>
+                <span class="btn btn-primary">Refer</span>
+              </div>
+              <div class="emr-ghost"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="eyebrow">No cost to you</span>
+        <div class="big-figure" style="margin-top:16px">$0</div>
+        <h3>For you and your clinic.</h3>
+        <p>No fees, contracts or billing. The patient pays $80 for the full twelve weeks, and no one is paid for referring, in any form.</p>
+      </article>
+
+      <article class="card">
+        <span class="eyebrow">Your time</span>
+        <div class="big-figure" style="margin-top:16px">&lt;1<small> min</small></div>
+        <h3>Of your time per referral.</h3>
+        <p>Choose the referral reason, confirm the patient may begin low-to-moderate activity, and add a note if you like. We handle the intake, the program and the patient’s questions.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Spanfull flow</span>
+      <h2>One referral from you. We handle everything after it.</h2>
+      <p>What happens after you send a referral, and who does each part. Everything marked “You” is yours, and most of it is reading.</p>
+    </div>
+
+    <div class="lanes">
+      <div class="lane-bg r1"></div>
+      <div class="lane-bg r2"></div>
+      <div class="lane-bg r3"></div>
+      <div class="lane-h r1"><b>You</b><span>Referring physician</span></div>
+      <div class="lane-h r2"><b>Spanfull</b><span>Our team</span></div>
+      <div class="lane-h r3"><b>Your patient</b><span>At home</span></div>
+
+      <div class="stage-h c1"><span class="num">01</span><b>Refer</b><span>Under a minute</span></div>
+      <article class="step you c1 r1">
+        <span class="who">You</span>
+        <h3>Send the eReferral</h3>
+        <p>From the patient’s chart, find Spanfull in Ocean, choose the reason, tick the clearance box and send.</p>
+      </article>
+      <article class="step c1 r2">
+        <span class="who">Spanfull</span>
+        <h3>We contact your patient</h3>
+        <p>They get an email from us with a personal link to their intake.</p>
+      </article>
+
+      <div class="stage-h c2"><span class="num">02</span><b>Intake</b><span>Online, at the patient’s pace</span></div>
+      <article class="step c2 r3">
+        <span class="who">Your patient</span>
+        <h3>Completes their intake</h3>
+        <p>Covering activity, everyday function, pain, balance, a symptom check and when they’ll exercise. They pay $80 at the end.</p>
+      </article>
+      <article class="step c2 r2">
+        <span class="who">Spanfull</span>
+        <h3>We review every intake</h3>
+        <p>Starting with the symptom check, before any program is built.</p>
+      </article>
+      <article class="step flag c2 r1">
+        <span class="who">Only if needed</span>
+        <h3>Confirm final clearance</h3>
+        <p>If the patient reports something new since your referral, we hold the program and ask you first.</p>
+      </article>
+
+      <div class="stage-h c3"><span class="num">03</span><b>Program</b><span>About two days after intake</span></div>
+      <article class="step c3 r2">
+        <span class="who">Spanfull</span>
+        <h3>Our clinicians program the plan</h3>
+        <p>Twelve weeks, set to the patient’s level, using the framework below.</p>
+      </article>
+      <article class="step c3 r3">
+        <span class="who">Your patient</span>
+        <h3>Receives their plan</h3>
+        <p>By email, with their own weekly schedule up front.</p>
+      </article>
+      <article class="step you c3 r1">
+        <span class="who">You</span>
+        <h3>Get a one-page summary</h3>
+        <p>Through Ocean, for the chart. When nothing needs you, the first line says so.</p>
+      </article>
+
+      <div class="stage-h c4"><span class="num">04</span><b>Twelve weeks</b><span>At home, no equipment</span></div>
+      <article class="step c4 r3">
+        <span class="who">Your patient</span>
+        <h3>Follows the plan</h3>
+        <p>Strength and cardio at home, on the days they chose.</p>
+      </article>
+      <article class="step c4 r2">
+        <span class="who">Spanfull</span>
+        <h3>We answer their questions</h3>
+        <p>About the exercises and fitting them into the week. Health questions still go to you.</p>
+      </article>
+      <article class="step quiet c4 r1">
+        <span class="who">You</span>
+        <h3>Nothing further</h3>
+        <p>The patient stays under your care, as they always were.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="summary">
+  <div class="wrap split">
+    <div class="prose">
+      <span class="eyebrow">What comes back to you</span>
+      <h2>A one-page summary, written for the chart.</h2>
+      <p>It reads like a consult note. The first line tells you whether anything needs your attention, so most summaries take seconds.</p>
+      <ol class="anatomy">
+        <li><div><b>Status first</b><span>“No action needed”, or a request for final clearance listing exactly what the patient reported.</span></div></li>
+        <li><div><b>The intake at a glance</b><span>Activity level, everyday difficulties, pain and balance confidence, straight from the intake.</span></div></li>
+        <li><div><b>Where the program starts</b><span>The patient’s starting level across movement patterns, so you know how hard it begins.</span></div></li>
+        <li><div><b>Clinical rationale and your notes</b><span>How the program fits the referral reason, plus anything you wrote on the referral.</span></div></li>
+        <li><div><b>The safety guidance your patient received</b><span>Exactly when they’ve been told to stop and contact you.</span></div></li>
+      </ol>
+    </div>
+
+    <figure>
+      <div class="doc" role="img" aria-label="Sample physician summary for a fictional patient, requesting final clearance">
+        <span class="doc-tag">Sample</span>
+        <div class="doc-head">
+          <img src="assets/logo-horizontal.svg" alt="" width="77" height="22">
+          <div class="doc-title">Physician summary<small>For your records · Ref. SF-4MD8RT</small></div>
+        </div>
+        <dl class="doc-meta">
+          <div><dt>Patient</dt><dd>Frank Murphy</dd></div>
+          <div><dt>Age · Sex</dt><dd>70 · M</dd></div>
+          <div><dt>Referral reason</dt><dd>General deconditioning</dd></div>
+        </dl>
+        <div class="doc-status stop">
+          <strong>Final clearance requested</strong>
+          Your patient reported the following on their intake, after your referral:
+          <ul><li>Chest pain or pressure with activity</li></ul>
+          <b>The patient has not received this program.</b> We’re holding it until you confirm. If you’re comfortable with them beginning low-to-moderate intensity exercise, let us know and we’ll release it. If not, tell us what to modify or withhold.
+        </div>
+        <div class="doc-cols">
+          <div>
+            <h4>Patient intake</h4>
+            <dl class="doc-rows">
+              <dt>Activity</dt><dd>Sedentary</dd>
+              <dt>Difficulty</dt><dd>Stairs</dd>
+              <dt>Balance</dt><dd>Somewhat confident</dd>
+              <dt>History</dt><dd>Never exercised regularly</dd>
+            </dl>
+          </div>
+          <div>
+            <h4>Program</h4>
+            <p>12 weeks at home, no equipment. Held until you confirm clearance.</p>
+          </div>
+        </div>
+        <div class="doc-foot"><b>Initial clearance on file.</b> This referral was sent with your confirmation that the patient may begin low-to-moderate intensity activity. The symptom above was reported after that.</div>
+      </div>
+      <figcaption class="doc-caption">Simplified version of summary</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" id="who">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Who to refer</span>
+      <h2>The patients you’d tell to be more active.</h2>
+      <p>Adults who are sedentary or under-active and can safely begin low-to-moderate intensity exercise at home. There’s no diagnostic threshold: you choose the referral reason, and the program’s rationale follows it.</p>
+    </div>
+
+    <div class="criteria">
+      <div class="card">
+        <h3>Refer for</h3>
+        <div class="reasons">
+          <div class="reason"><b>General deconditioning</b><span>Graded and multicomponent: aerobic, resistance and balance</span></div>
+          <div class="reason"><b>Weight management</b><span>Aerobic emphasis, with strength work to preserve lean mass, including on a GLP-1</span></div>
+          <div class="reason"><b>Hypertension</b><span>Moderate aerobic emphasis, with no Valsalva-loaded work</span></div>
+          <div class="reason"><b>Type 2 diabetes</b><span>Aerobic and resistance training combined, with foot-care guidance</span></div>
+          <div class="reason"><b>Dyslipidemia</b><span>Aerobic emphasis, with resistance training alongside</span></div>
+          <div class="reason"><b>Depression or anxiety</b><span>Moderate aerobic activity, consistency over intensity</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Refer elsewhere for</h3>
+        <ul class="crosses">
+          <li>A recent cardiac event, heart failure or unstable cardiac disease<span>Cardiac rehabilitation is the standard of care.</span></li>
+          <li>An injury, surgery or specific musculoskeletal condition<span>Physiotherapy treats the condition. We don’t.</span></li>
+          <li>Patients who need supervision to exercise safely<span>Spanfull is done at home without supervision, so patients need to be able to exercise safely on their own.</span></li>
+          <li>Patients under 18<span>Spanfull is for adults.</span></li>
+          <li>Patients for whom cost is the barrier<span>A funded program is the better referral, and we’d rather you sent them there.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our approach to exercise: interim content, to be replaced by the approach being written separately -->
+<section class="section" id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our approach to exercise</span>
+      <h2>Built for someone who hasn’t exercised in years.</h2>
+      <p>Our clinicians program all patient plans using our scientifically-backed framework for exercise: strength and cardiorespiratory fitness together, set to the patient’s level, progressed gradually, and never above moderate intensity.</p>
+    </div>
+
+    <div class="principles">
+      <div class="principle"><span class="n">01</span><h3>Strength and cardiorespiratory fitness</h3><p>Every plan builds both, as Canada’s physical activity guidelines recommend. Strength is the part patients rarely start on their own.</p></div>
+      <div class="principle"><span class="n">02</span><h3>Functional movement patterns</h3><p>Strength programming is based on functional movement patterns: the movements behind everyday tasks like rising from a chair, lifting and staying steady on your feet.</p></div>
+      <div class="principle"><span class="n">03</span><h3>Set to the patient’s level</h3><p>Starting points come from the patient’s intake, so nothing starts too hard, and easier options are there when a day calls for them.</p></div>
+      <div class="principle"><span class="n">04</span><h3>One change per phase</h3><p>Plans progress in phases, and each phase changes one thing, so the patient adapts before anything else gets harder. Gradual progression is what ACSM recommends to reduce the risks of exercise.</p></div>
+      <div class="principle"><span class="n">05</span><h3>Never above moderate</h3><p>For cardio, intensity is set by the talk test rather than pace or heart rate, so every patient stays at a moderate, conversational effort, whatever their fitness.</p></div>
+      <div class="principle"><span class="n">06</span><h3>A plan they make themselves</h3><p>Adherence science shows that people who decide in advance when they’ll exercise are more likely to follow through. Patients choose their own days, and plan ahead for the sessions they might miss.</p></div>
+    </div>
+
+    <div class="grounding">
+      <div>
+        <h3>Grounded in the guidelines you already use.</h3>
+        <p>The framework draws on Canadian and international physical activity guidelines and the exercise prescription literature.</p>
+        <div class="reviewed">
+          <span class="seal" aria-hidden="true"><svg class="i"><use href="#i-award"/></svg></span>
+          <p>Our approach has been reviewed by a <b>CSEP Clinical Exercise Physiologist</b>.</p>
+        </div>
+      </div>
+      <ol class="refs">
+        <li><div><b>Canadian 24-Hour Movement Guidelines for Adults</b> (CSEP, 2020). 150 minutes a week of moderate-to-vigorous aerobic activity, plus muscle strengthening at least twice a week.</div></li>
+        <li><div><b>Diabetes Canada Clinical Practice Guidelines</b>, chapter 10. Aerobic exercise, plus resistance exercise at least twice a week.</div></li>
+        <li><div><b>ACSM position stand</b> (Garber et al., Med Sci Sports Exerc 2011). Gradual progression of exercise intensity and volume may reduce the risks of exercise.</div></li>
+        <li><div><b>Muscle-strengthening activity</b> (Momma et al., Br J Sports Med 2022). Associated with a 10–17% lower risk of all-cause mortality, cardiovascular disease and diabetes, independent of aerobic activity.</div></li>
+        <li><div><b>Adherence and action planning</b> (Bélanger-Gravel et al., Health Psychol Rev 2013). Planning when and where to exercise increases physical activity, a modest but consistent effect.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="safety">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Safety</span>
+      <h2>Cautious by design, from the referral on.</h2>
+      <p>Each check adds to your clinical judgment. None of them replaces it.</p>
+    </div>
+    <div class="safety">
+      <div class="card">
+        <span class="icon stop" aria-hidden="true"><svg class="i"><use href="#i-alert"/></svg></span>
+        <h3>A symptom check before anything starts</h3>
+        <p>If the intake turns up a symptom that’s new since your referral, or one that was never mentioned, it comes back to you before the patient begins.</p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true"><svg class="i"><use href="#i-gauge"/></svg></span>
+        <h3>Never above moderate</h3>
+        <p>Cardio stays at a conversational pace and strength work uses bodyweight only, for all twelve weeks, with easier options to drop back to.</p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true"><svg class="i"><use href="#i-hand"/></svg></span>
+        <h3>Clear rules to stop</h3>
+        <p>Patients are told to stop and contact you for chest pain, severe breathlessness, dizziness, an irregular heartbeat, sudden joint pain, or calf pain with swelling.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px">Spanfull is general exercise guidance, not medical treatment or supervised rehabilitation. Referred patients remain under your care.</p>
+  </div>
+</section>
+
+<section class="section" id="cost">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Cost and coverage</span>
+      <h2>Nothing for you or your clinic. $80 for the patient.</h2>
+      <p>Coverage is usually the first question, so here it is up front.</p>
+    </div>
+    <div class="cost">
+      <div class="cost-hero">
+        <div>
+          <span class="eyebrow" style="color:#8DB7FF">Your cost</span>
+          <div class="big-figure" style="margin-top:10px">$0</div>
+        </div>
+        <p><b>No fees, contracts or software,</b> and no payment or benefit to referrers of any kind.</p>
+      </div>
+      <dl class="cost-table">
+        <div><dt>Your patient</dt><dd><b>$80, tax included,</b> for all twelve weeks. One payment at the end of their intake, about $6.50 a week.</dd></div>
+        <div><dt>OHIP</dt><dd>Not covered.</dd></div>
+        <div><dt>Extended health plans</dt><dd>Not yet claimable. We’re working toward delivery through registered kinesiology, which would make it claimable under many plans.</dd></div>
+        <div><dt>If cost is the barrier</dt><dd>Refer to a funded program instead. We’d rather you did.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>What physicians usually ask.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How do I find Spanfull in Ocean?</summary>
+        <div class="answer"><p>Open Ocean from the patient’s chart in your EMR and search for “Spanfull” in the Healthmap. Choose the referral reason, tick the clearance box, add a note if you like, and send.</p></div>
+      </details>
+      <details>
+        <summary>My clinic doesn’t use Ocean. Can I still refer?</summary>
+        <div class="answer"><p>Email us at <a href="mailto:mahmoud@spanfull.com">mahmoud@spanfull.com</a> and we’ll work out the simplest way to get the referral to us.</p></div>
+      </details>
+      <details>
+        <summary>What does my patient actually receive?</summary>
+        <div class="answer"><p>Their own 12-week plan by email, with their weekly schedule up front, step-by-step instructions for every exercise, guidance for their cardio, and what to do if something doesn’t feel right.</p><p>There’s no app, login or equipment. They need a sturdy chair, a counter and a bit of floor.</p></div>
+      </details>
+      <details>
+        <summary>Do I need to monitor the patient?</summary>
+        <div class="answer"><p>No. Patients email us with questions about the exercises and how to fit them into their week. Questions about their health go to you, as they always would, and they remain under your care.</p></div>
+      </details>
+      <details>
+        <summary>What happens if my patient reports a symptom at intake?</summary>
+        <div class="answer"><p>We hold the program. Your summary asks for final clearance and lists exactly what was reported. If you’re comfortable with the patient starting, tell us and we release it. If not, tell us what to modify or withhold.</p></div>
+      </details>
+      <details>
+        <summary>Who programs the plans?</summary>
+        <div class="answer"><p>Our clinicians program every plan from your referral and the patient’s intake, using our scientifically-backed framework for exercise. The framework has been reviewed by a CSEP Clinical Exercise Physiologist.</p></div>
+      </details>
+      <details>
+        <summary>How does this fit with funded lifestyle and diabetes programs?</summary>
+        <div class="answer"><p>Alongside them. Those programs cover nutrition, medications and self-management, with exercise as one part. Spanfull is the exercise prescription itself, strength training included, and a patient can do both.</p><p>After a cardiac event, cardiac rehabilitation remains the right referral.</p></div>
+      </details>
+      <details>
+        <summary>Is there anything in it for me if I refer?</summary>
+        <div class="answer"><p>No. There is no payment, gift or other benefit to referrers of any kind. Referring is simply free for you and your clinic.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="refer">
+  <div class="wrap cta-grid">
+    <div>
+      <span class="eyebrow">Refer a patient</span>
+      <h2>Start with one patient you’d tell to move more.</h2>
+      <p class="muted">Send the referral and read the summary when it comes back. If it’s useful, refer another. Prefer to talk first? We’ll walk you through it in fifteen minutes.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="mailto:mahmoud@spanfull.com?subject=15-minute%20call%20about%20Spanfull">Book a 15-minute call <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <ol class="cta-steps">
+      <li><div><b>Open Ocean from the patient’s chart</b><br>Start a new eReferral in your EMR.</div></li>
+      <li><div><b>Search for “Spanfull”</b><br>We’re listed on the Ocean Healthmap.</div></li>
+      <li><div><b>Choose the reason, confirm clearance, send</b><br>We take it from there.</div></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logo-horizontal.svg" alt="Spanfull" width="98" height="28">
+        <p>Clinical exercise prescription for family physicians in Ontario.</p>
+      </div>
+      <div>
+        <h4>Spanfull</h4>
+        <ul>
+          <li><a href="./">For physicians</a></li>
+          <li><a href="patient.html">For patients</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:mahmoud@spanfull.com">mahmoud@spanfull.com</a></li>
+          <li><a href="mailto:support@spanfull.com">support@spanfull.com</a></li>
+          <li>Ontario, Canada</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>Spanfull provides general exercise guidance, not medical treatment. Referred patients remain under the care of their referring physician.</p>
+      <p>© 2026 Spanfull</p>
     </div>
   </div>
 </footer>
