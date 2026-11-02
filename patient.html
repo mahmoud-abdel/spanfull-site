@@ -346,42 +346,10 @@
       </div>
     </div>
 
-    <form class="form" id="request-form">
-      <div class="form-row">
-        <div class="field">
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-email">Your email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-        </div>
-      </div>
-      <div class="field">
-        <label for="f-doctor">Your family doctor’s name</label>
-        <input id="f-doctor" name="doctor" placeholder="e.g. Dr. Chen" required>
-      </div>
-      <div class="form-row">
-        <div class="field">
-          <label for="f-clinic">Clinic name <small>(if you know it)</small></label>
-          <input id="f-clinic" name="clinic">
-        </div>
-        <div class="field">
-          <label for="f-city">City or town</label>
-          <input id="f-city" name="city" autocomplete="address-level2" required>
-        </div>
-      </div>
-      <div class="field">
-        <label for="f-note">Anything else? <small>(optional, please leave out health details)</small></label>
-        <textarea id="f-note" name="note"></textarea>
-      </div>
-      <label class="consent">
-        <input type="checkbox" name="consent" required>
-        <span>You can tell my doctor’s clinic that I asked about Spanfull.</span>
-      </label>
-      <button class="btn btn-primary" type="submit">Send my request <span class="arrow" aria-hidden="true">→</span></button>
-      <p class="note">This opens an email to <a href="mailto:support@spanfull.com">support@spanfull.com</a> with your details filled in. Sending it isn’t a referral.</p>
-    </form>
+    <div class="form">
+      <iframe data-tally-src="https://tally.so/embed/Z98Yqe?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" title="Tell my doctor about Spanfull"></iframe>
+      <noscript><p><a href="https://tally.so/r/Z98Yqe">Open the request form</a></p></noscript>
+    </div>
   </div>
 </section>
 
@@ -417,22 +385,17 @@
 </footer>
 
 <script>
-  // No server behind the site, so the request form opens a pre-filled email instead of posting.
-  document.getElementById('request-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = new FormData(this);
-    var body = [
-      'Name: ' + f.get('name'),
-      'Email: ' + f.get('email'),
-      'Family doctor: ' + f.get('doctor'),
-      'Clinic: ' + (f.get('clinic') || 'not sure'),
-      'City or town: ' + f.get('city'),
-      f.get('note') ? '\n' + f.get('note') : '',
-      '\nYou can tell my doctor’s clinic that I asked about Spanfull.'
-    ].join('\n');
-    location.href = 'mailto:support@spanfull.com?subject=' + encodeURIComponent('Please tell my doctor about Spanfull') +
-      '&body=' + encodeURIComponent(body);
-  });
+  // The request form is a Tally embed. Tally's script loads it and sizes it to its content;
+  // if the script can't load, the form still appears at its default height.
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'https://tally.so/widgets/embed.js';
+    s.onload = s.onerror = function () {
+      if (window.Tally) Tally.loadEmbeds();
+      else document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function (f) { f.src = f.dataset.tallySrc; });
+    };
+    document.body.appendChild(s);
+  })();
 </script>
 
 </body>

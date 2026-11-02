@@ -117,6 +117,7 @@ ul, ol { padding: 0; list-style: none; }
 .btn-light { background: #fff; color: var(--ink); }
 .btn-light:hover { background: var(--tint); }
 .btn-sm { padding: 9px 15px; font-size: 14px; border-radius: 9px; }
+.btn .i { width: 18px; height: 18px; }
 .btn .arrow { transition: transform .2s; }
 .btn:hover .arrow { transform: translateX(3px); }
 
@@ -134,6 +135,7 @@ ul, ol { padding: 0; list-style: none; }
 .muted { color: var(--ink-2); }
 .small { font-size: 14px; }
 .note { font-size: 14px; color: var(--ink-3); }
+.nowrap { white-space: nowrap; }
 .checks li, .crosses li { position: relative; padding-left: 30px; }
 .checks li + li, .crosses li + li { margin-top: 10px; }
 .checks li::before, .crosses li::before {
@@ -372,6 +374,16 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 920px) { .criteria { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .reasons { grid-template-columns: 1fr; } }
 
+/* Patients on a GLP-1: a tinted band, so it reads as a spotlight after Who to refer */
+.section.spot { background: var(--tint); border-bottom: 1px solid var(--tint-line); }
+.evidence { background: #fff; border: 1px solid var(--tint-line); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(24px, 3.5vw, 38px); }
+.evidence .big-figure { font-size: clamp(64px, 8vw, 96px); }
+.evidence p { margin-top: 10px; color: var(--ink-2); }
+.evidence > p { font-size: 18px; max-width: 32ch; }
+.evidence cite { display: block; margin-top: 12px; font-style: normal; font-size: 13.5px; color: var(--ink-3); }
+.advisory { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.advisory h3 { font-size: 22px; }
+
 /* Our approach */
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule-2); }
 .principle { padding: 26px 26px 30px 0; border-bottom: 1px solid var(--rule); }
@@ -457,7 +469,8 @@ ul, ol { padding: 0; list-style: none; }
 .cta-steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13.5px; font-weight: 600; }
 .cta-steps b { color: #fff; font-weight: 600; }
 .cta p.muted { color: rgba(255, 255, 255, .72); margin-top: 18px; max-width: 46ch; }
-.cta .hero-actions { margin-top: 28px; }
+.cta .hero-actions { margin-top: 28px; align-items: center; gap: 12px 18px; }
+.cta-addr { font-size: 15px; color: rgba(255, 255, 255, .72); }
 .cta a:not(.btn) { color: #fff; }
 @media (max-width: 860px) { .cta-grid { grid-template-columns: 1fr; } }
 
@@ -529,23 +542,9 @@ ul, ol { padding: 0; list-style: none; }
 .stop-box li:first-child { border-top: 0; }
 
 .request { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 72px); align-items: start; }
-.form { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(22px, 3.5vw, 34px); box-shadow: var(--shadow); }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-.field label { font-size: 15px; font-weight: 600; }
-.field label small { font-weight: 400; color: var(--ink-3); }
-.field input, .field textarea {
-  font: inherit; font-size: 16px; color: var(--ink);
-  border: 1px solid var(--rule-2); border-radius: 10px; padding: 12px 14px; background: #fff;
-  transition: border-color .15s, box-shadow .15s;
-}
-.field textarea { min-height: 96px; resize: vertical; }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(19, 106, 236, .14); }
-.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--ink-2); margin: 4px 0 22px; }
-.consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); flex: none; }
-.form .btn { width: 100%; padding: 15px 20px; font-size: 16px; }
-.form .note { margin-top: 14px; text-align: center; }
+/* The request form is a Tally embed inside this card */
+.form { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(16px, 2.5vw, 26px); box-shadow: var(--shadow); }
+.form iframe { display: block; width: 100%; border: 0; }
 .tip { margin-top: 26px; padding: 18px 20px; border-radius: 12px; background: var(--tint); border: 1px solid var(--tint-line); font-size: 16px; }
 .tip b { display: block; margin-bottom: 4px; }
 @media (max-width: 900px) { .request { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .form-row { grid-template-columns: 1fr; gap: 0; } }
